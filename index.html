@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para minha Diva</title>
+  <style>
+    body {
+      font-family: "Comic Sans MS", cursive;
+      background-color: #ffe6f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      text-align: center;
+      background: #fff0f6;
+      padding: 30px;
+      border-radius: 25px;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+      border: 3px solid pink;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin: 20px 0;
+      justify-content: center;
+    }
+
+    .keypad button {
+      background-color: #ffb6c1;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      padding: 15px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .keypad button:hover {
+      background-color: #ff69b4;
+    }
+
+    #password {
+      font-size: 18px;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 2px solid pink;
+      text-align: center;
+    }
+
+    .letter {
+      display: none;
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 20px;
+      color: #c71585;
+      font-size: 18px;
+      line-height: 1.6;
+      border: 2px dashed #ffb6c1;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .heart {
+      font-size: 24px;
+      color: pink;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="login">
+    <h2><span class="heart">💖</span> Digite a senha, mo <span class="heart">💖</span></h2>
+    <input type="password" id="password" readonly />
+    <div class="keypad">
+      <button onclick="addDigit('1')">1</button>
+      <button onclick="addDigit('2')">2</button>
+      <button onclick="addDigit('3')">3</button>
+      <button onclick="addDigit('4')">4</button>
+      <button onclick="addDigit('5')">5</button>
+      <button onclick="addDigit('6')">6</button>
+      <button onclick="addDigit('7')">7</button>
+      <button onclick="addDigit('8')">8</button>
+      <button onclick="addDigit('9')">9</button>
+      <button onclick="clearPassword()">C</button>
+      <button onclick="addDigit('0')">0</button>
+      <button onclick="checkPassword()">✔️</button>
+    </div>
+  </div>
+
+  <div class="letter" id="letter">
+    <h2>Feliz Aniversário, diva 💖🎉</h2>
+    <p>Mo, veyr, eu nem sei por onde começar 😭 tu é simplesmente tudo pra mim!!</p>
+    <p>Obrigada por ser minha parceira, minha conselheira, minha palhaça favorita e minha melhor amiga. Tu é luz, é amor, é força, é surtos e abraços em forma de gente 💕</p>
+    <p>Hoje o dia é todo seu, e você merece o mundo inteiro com glitter e muito brigadeiro rosa. Que tua vida seja tão maravilhosa quanto você é pra mim, diva. ✨</p>
+    <p>Veyr, nunca se esquece: tô contigo sempre, até nos dias caóticos e nos momentos bobos. Te amo infinito, mo 💘</p>
+    <p><strong>Feliz 04/08 💓</strong></p>
+    <p class="heart">💗💗💗💗💗💗💗</p>
+  </div>
+
+  <script>
+    let input = "";
+
+    function addDigit(digit) {
+      if (input.length < 4) {
+        input += digit;
+        document.getElementById("password").value = input;
+      }
+    }
+
+    function clearPassword() {
+      input = "";
+      document.getElementById("password").value = "";
+    }
+
+    function checkPassword() {
+      if (input === "0408") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+      } else {
+        alert("Senha errada, mo 😢 tenta de novo!");
+        clearPassword();
+      }
+    }
+  </script>
+</body>
+  </html>
